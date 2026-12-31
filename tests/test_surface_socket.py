@@ -18,7 +18,7 @@ def client(tmp_path, monkeypatch):
     store.set_store_dir(tmp_path / "surfaces")
     monkeypatch.setattr(plugin_api, "POLL_S", 0.02)
     app = FastAPI()
-    app.include_router(plugin_api.router)
+    app.include_router(plugin_api._routes)
     yield TestClient(app)
     store.set_store_dir(None)
 

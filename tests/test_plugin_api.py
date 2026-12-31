@@ -60,7 +60,7 @@ def test_missing_surface_is_not_found():
 
 
 def test_dashboard_router_exports_surface_route():
-    from dashboard.plugin_api import router
+    from dashboard.plugin_api import _routes as router
 
     paths = []
     for route in getattr(router, "routes", []):

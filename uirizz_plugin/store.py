@@ -35,19 +35,9 @@ def _plugin_data_dir() -> Path:
     if _test_dir is not None:
         return _test_dir
     try:
-        from plugins.plugin_storage import plugin_data_dir as storage_dir  # type: ignore
+        from . import hermes_adapter
 
-        path = Path(storage_dir("uirizz"))
-        path.mkdir(parents=True, exist_ok=True)
-        return path
-    except Exception:
-        pass
-    try:
-        from hermes_constants import get_hermes_home  # type: ignore
-
-        path = Path(get_hermes_home()) / "plugin-data" / "uirizz"
-        path.mkdir(parents=True, exist_ok=True)
-        return path
+        return hermes_adapter.data_dir()
     except Exception:
         path = Path(tempfile.gettempdir()) / "uirizz-plugin-data"
         path.mkdir(parents=True, exist_ok=True)

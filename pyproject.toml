@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uirizz"
-version = "0.1.0"
+version = "0.2.0"
 description = "Hermes plugin that renders A2UI v1.0 surfaces in Desktop and Webapp chat replies."
 readme = "README.md"
 requires-python = ">=3.10"

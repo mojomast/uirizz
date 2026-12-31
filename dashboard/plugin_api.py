@@ -156,3 +156,11 @@ else:
             ]
 
     router = _FallbackRouter()
+
+
+from uirizz_plugin import hermes_adapter as _sdk
+
+if "router" in globals():
+    _routes = router
+    dashboard_backend = _sdk.dashboard_backend(_routes)
+    del router

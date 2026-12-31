@@ -1,6 +1,6 @@
 # Native Hermes plugin manifest (v2). Quote version. Keep provides_* in sync with register().
 name: uirizz
-version: "0.1.0"
+version: "0.2.0"
 description: >-
   Renders A2UI v1.0 surfaces in Hermes Desktop and Webapp chat replies with
   one tool, a2ui_render (present, update, delete, describe). Official Basic
@@ -26,12 +26,12 @@ tags:
   - skills
 manifest_version: 2
 api_version: 1
-requires_hermes: ">=0.23.0"
+requires_hermes: ">=1.1.0"
 provides_tools:
   - a2ui_render
 provides_hooks:
+  - post_tool_call
   - pre_llm_call
   - pre_tool_call
-  - post_tool_call
 provides_middleware: []
 requires_env: []

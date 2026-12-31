@@ -23,22 +23,24 @@ def _load_manifest() -> dict:
 
 def test_register_matches_manifest_and_skips_transform_hook():
     import importlib.util
+    from hermes_sdk.testing import FakeServices, TestHost
 
     spec = importlib.util.spec_from_file_location("uirizz_plugin_root", ROOT / "__init__.py")
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
 
-    ctx = FakeCtx()
-    module.register(ctx)
-
     manifest = _load_manifest()
-    assert list(ctx.tools) == list(manifest["provides_tools"])
-    assert list(ctx.hooks) == list(manifest["provides_hooks"])
-    assert "transform_llm_output" not in ctx.hooks
-    assert "uirizz" in ctx.skills
-    assert ctx.skills["uirizz"].name == "SKILL.md"
-    assert ctx.skills["uirizz"].is_file()
+    with TestHost(module.plugin, services=FakeServices()):
+        declared = module.plugin.declarations()
+        assert sorted(t.name for t in module.plugin.tools) == sorted(manifest["provides_tools"])
+        assert sorted(declared["provides_hooks"]) == sorted(manifest["provides_hooks"])
+        hooks = [sub.hook.name for sub in module.plugin.subscriptions]
+        assert "transform_llm_output" not in hooks
+        skills = {e.name: e for e in module.plugin.extensions}
+        assert "uirizz" in skills
+        assert skills["uirizz"].path.name == "SKILL.md"
+        assert (ROOT / skills["uirizz"].path).is_file()
 
 
 def test_pre_llm_call_accepts_kwargs():

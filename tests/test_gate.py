@@ -373,7 +373,7 @@ def test_audit_context_is_bounded():
 
 
 def test_audit_route_is_registered():
-    from dashboard.plugin_api import router
+    from dashboard.plugin_api import _routes as router
 
     paths = {getattr(r, "path", "") for r in router.routes}
     assert "/audit" in paths and "/actions" in paths
